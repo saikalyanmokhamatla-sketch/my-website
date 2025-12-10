@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    padding:40px;
+}
+
+.table-box{
+    width: 650px;
+    margin: auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#4A90E2;
+    color:white;
+}
+
+thead th{
+    padding:12px;
+}
+
+tbody td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="table-box">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+// Data array
+const users = [
+    { id: 1, name: "John Doe", email: "john@example.com", age: 28 },
+    { id: 2, name: "Alice Brown", email: "alice@example.com", age: 24 },
+    { id: 3, name: "Michael Lee", email: "michael@example.com", age: 32 },
+    { id: 4, name: "Sara Wilson", email: "sara@example.com", age: 29 }
+];
+
+// CALLBACK FUNCTION
+function createRow(item) {
+    return `
+        <tr>
+            <td>${item.id}</td>
+            <td>${item.name}</td>
+            <td>${item.email}</td>
+            <td>${item.age}</td>
+        </tr>
+    `;
+}
+
+// MAIN FUNCTION That Accepts Callback
+function sai(data, callback) {
+    const tbody = document.getElementById("tableBody");
+    tbody.innerHTML = ""; // Clear table
+
+    data.forEach(item => {
+        tbody.innerHTML += callback(item); // callback builds each row
+    });
+}
+
+// CALLING FUNCTION WITH CALLBACK
+sai(users, createRow);
+</script>
+
+</body>
+</html>

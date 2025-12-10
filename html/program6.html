@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .karate-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    background: #111;
+    color: #fff;
+    gap: 40px;
+}
+
+.karate-content {
+    flex: 1;
+}
+
+.karate-content h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #f54;
+}
+
+.karate-content p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.karate-points {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.karate-points li {
+    font-size: 18px;
+    margin-bottom: 8px;
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.karate-points li:nth-child(1) { animation-delay: 0.2s; }
+.karate-points li:nth-child(2) { animation-delay: 0.4s; }
+.karate-points li:nth-child(3) { animation-delay: 0.6s; }
+.karate-points li:nth-child(4) { animation-delay: 0.8s; }
+
+@keyframes fadeIn {
+    to { opacity: 1; transform: translateX(20); }
+}
+
+.karate-btn {
+    padding: 12px 25px;
+    background: #f54;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.karate-image {
+    flex: 1;
+}
+
+.karate-image img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(255, 50, 50, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .karate-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    .karate-content, .karate-image {
+        width: 100%;
+    }
+}
+
+</style>
+<body>
+   <section class="karate-section">
+    <div class="karate-content">
+        <h2>Master The Art of Karate</h2>
+        <p>
+            Karate is not just self-defense — it is focus, discipline, confidence, and
+            physical strength. Train your mind and body with traditional kata, kumite,
+            and real combat techniques.
+        </p>
+
+        <ul class="karate-points">
+            <li>🥋 Improve Discipline & Focus</li>
+            <li>💪 Build Strength & Flexibility</li>
+            <li>🛡️ Learn Real Self-Defense Skills</li>
+            <li>🔥 Boost Confidence & Mental Power</li>
+        </ul>
+
+        <button class="karate-btn">Join Our Dojo</button>
+    </div>
+
+    <div class="karate-image">
+        <img src="https://images.unsplash.com/photo-1598971639053-dbec484add34?w=800" alt="">
+    </div>
+</section>
+
+</body>
+</html>

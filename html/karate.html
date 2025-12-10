@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karate Academy</title>
+</head>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#fff;color:#222}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    height: 90px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background:white;
+    color: #0e0d0d;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    overflow: hidden;
+}
+.logo{
+    display: flex;
+    align-items: center;
+}
+.logo h2{
+    padding:20px;
+    color: black;
+}
+.logo img{
+    height: 90px;
+    width: 90px;
+}
+
+/* Desktop menu */
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin-left: 450px;
+}
+.nav-links a:hover{
+    color: red;
+}
+.nav-links a {
+    color: #080808;
+    text-decoration: none;
+    font-weight:700;
+    font-size: 18px;
+}
+
+/* Hamburger icon (hidden in desktop) */
+.menu-toggle {
+    font-size: 30px;
+    display: none;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* Mobile dropdown (hidden) */
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    background: #000;
+    padding: 15px 0;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    top: 70px;
+    left: 0;
+    z-index: 999;
+}
+
+.mobile-menu li {
+    list-style: none;
+    margin: 12px 0;
+}
+
+.mobile-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.slider {
+    margin-top: 80px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    /* aspect-ratio: 16/9; */
+    /* padding: 10px; */
+}
+
+.slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: scale(1.2) translateX(50px);
+    transition: opacity 1.5s ease, transform 2s ease;
+    
+}
+
+.slider img.active {
+    opacity: 1;
+    /* transform: scale(1) translateX(0); */
+     
+}
+.icon {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .icon span {
+        width: 25px;
+        height: 3px;
+        background: #fff;
+        display: block;
+    }
+
+.banner{ width: 100%;height: 400px;border: 2px;display: flex;align-items: center; justify-content:center; gap:60px}
+.banner-img img{width: 180px;height: 200px;border-radius: 5px;margin-top: 5px;}
+.banner-img{width:220px;height: 300px;border: 2px;text-align: center;border-radius: 8px;box-shadow: 0 .5rem 1rem}
+
+/* ABOUT */
+.about{
+    text-align:center;
+    padding:40px 20px;
+    font-size: large;
+    background: #868679;
+}
+p{
+    
+    margin-top: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* COUNTERS */
+/* .counter-section{
+    display:flex;justify-content:center;gap:60px;
+    padding:50px;background:#eee;text-align:center;
+}
+.counter{font-size:40px;font-weight:bold;color:#c00} */
+
+/* PARALLAX */
+.belts{
+   width: 100%;
+   height: auto;
+   margin-bottom: 15px; 
+   margin-top: 30px;
+}
+.animation{
+    display: flex;
+    gap: 30px;
+    box-shadow: 0 .5rem 1rem ;
+    border-radius: 5px;
+    width: 90%;
+    height: auto;
+    text-align: center;
+    padding: 15px;
+}
+.images{
+    display: flex;
+    align-items: center;
+    gap: 30px; 
+    font-weight: bold;
+    padding-left: 180px;
+}
+img{
+    width: 200px;
+    height: 50px;
+}
+/* ===== CLASSES SECTION ===== */
+.classes {
+    width: 100%;
+    padding: 30px 20px;
+    background: #f5f5f5;
+    text-align: center;
+    background-image: linear-gradient(to top, #da87be 0%, #5cc0b2 100%);
+    margin-top: 50px;
+}
+
+.classes h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #222;
+    font-weight: 700;
+}
+
+/* GRID: Using Flex */
+.class-grid {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Each Card */
+.class-card {
+    background-image: linear-gradient(to top, #dccbd6 100%, #383c3c 0%);
+    width: 320px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+/* VIDEO / IMAGE */
+.class-card video,
+.class-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    margin-top: px;
+}
+
+/* Title */
+.class-card h3 {
+    font-size: 22px;
+    color: #c40000;
+    font-weight: 700;
+}
+
+/* List Style */
+.class-card ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.class-card ul li {
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: #333;
+}
+
+/* GALLERY */
+.gallery{text-align:center;padding:60px}
+.gallery-img{
+    width: 100%;
+    height: 90px;
+    background: black;
+    display: flex;
+   position:relative;
+   justify-content: center;
+   
+}
+.img-text{
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    margin-left: -100px;
+}
+.text{color: white;}
+
+.gallery-img img{width: 90px; height: 85px}
+
+.gallery-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+    margin-top: 10px;
+}
+.gallery-grid img{
+    width:100%;height:250px;object-fit:cover;border-radius:10px;
+}
+ /* .content{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        background-color: white;
+        border-radius: 15px;
+        gap:20px;
+    }
+     .content .left{
+        width: 100%;
+        display:flex;
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 10px;
+     } */
+      /* .left img{
+        width: 200px;
+        max-width: 250px;
+        margin: auto;
+        border-radius: 10px;
+        height: 300px;
+      } */
+      /* .img1{
+          transform: scale(1) translatex(125px);
+          border-radius: 10px;
+          height: 250px;
+          width: 500px;
+      }
+       .img2{
+        transform: scale(1) translateX(200px);
+        border-radius: 10px;
+        height: 150px;
+        width: 300px;
+       }
+    .img3{
+        transform: scale(1) translateX(125px);
+        border-radius: 10px;
+        height: 150px;
+        width: 300px;
+    } */
+      /* .right{
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+      }
+       .right h1{
+        font-size: 35px;
+        margin-bottom: 5px;
+        color: #52f10d;
+        margin-left: -30px;
+        width: 150px;
+        /* margin-top: -50px; */
+       /* }
+       .right p {
+        font-size: 20px;
+        line-height:1.5;
+        width: 100%;
+        color: blue;
+       } */ 
+        .content{
+            width: 100%;
+            height: 500px;
+            border: 2px;
+            /* background-color: #da87be; */
+            display: flex;
+            justify-content: center;
+        }
+        .content h2{
+            width: 200px;
+            height: 30px;
+            background-color: #c40000;
+            color: white;
+            padding: 2px;
+            border-radius: 6px;
+            font-weight: bolder;
+            text-align: center;
+            margin-left: 100px;
+        }
+        .left{
+            width: 40%;
+           
+        }
+        .left img{
+            width: 400px;
+            height: 270px;
+            margin-left: 0px;
+            margin-top: 90px;
+            border-radius: 5px;
+        }
+        .right{
+            width: 60%;
+            margin-right: 40px;
+            row-gap: 20px;
+        }
+        .right h1{
+           border-radius: 10px;
+            background-color: blue;
+            width: 500px;
+            height: 37px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            margin-top: 25px;
+            padding: 1px;
+            margin-right: 50px;
+        }
+        .right p{
+          margin-right: 30px;
+          font-weight: bold;
+          margin-top: 10px;
+        }
+/* Contact */
+.contact{text-align:center;padding:40px;background:#111;color:#fff;display: flex;gap:25px;align-items: center;}
+.c1{
+    width: 350px;
+   margin-left: 400px;
+}
+.c3{
+    color: white;
+    background-color: #868679;
+}
+
+/* ========================
+   MOBILE RESPONSIVE DESIGN
+   ======================== */
+
+/* For tablets & mobiles */
+@media(max-width: 1024px) {
+
+    .nav-links {
+        margin-left: 0;
+        gap: 15px;
+    }
+
+    .navbar {
+        height: 70px;
+    }
+
+    .logo h2 {
+        font-size: 16px;
+        padding: 5px;
+    }
+
+    .slider {
+        height: 350px;
+        margin-top: 70px;
+    }
+
+    .banner {
+        flex-direction: column;
+        height: auto;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .banner-img {
+        width: 80%;
+        height: auto;
+    }
+}
+
+/* MOBILE PHONES */
+@media(max-width: 768px) {
+
+    /* NAVBAR */
+    .nav-links {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+        color: black;
+    }
+
+    /* Mobile dropdown menu */
+    .mobile-menu {
+        display: none;
+    }
+
+    .mobile-menu.show {
+        display: flex !important;
+    }
+
+    .navbar {
+        justify-content: space-between;
+        padding: 10px 15px;
+    }
+
+    .logo img {
+        height: 60px;
+        width: 60px;
+    }
+
+    .logo h2 {
+        font-size: 14px;
+    }
+
+    .slider {
+        height: 250px;
+        margin-top: 70px;
+    }
+
+    .slider img {
+        object-fit: cover;
+    }
+
+    /* 2 Fixed Photos Section */
+    .banner {
+        flex-direction: column;
+        gap: 20px;
+        height: auto;
+    }
+
+    .banner-img {
+        width: 90%;
+        height: auto;
+    }
+
+    /* ABOUT */
+    .about {
+        padding: 30px 10px;
+        font-size: 16px;
+    }
+
+    .about h1 {
+        font-size: 20px;
+    }
+
+    /* BELTS BLOCK */
+    .images {
+        flex-direction: column;
+        padding-left: 0;
+        gap: 10px;
+    }
+
+    .animation {
+        flex-direction: column;
+        width: 95%;
+        padding: 10px;
+    }
+
+    .animation img {
+        width: 150px;
+        height: auto;
+    }
+
+    /* VIDEOS SECTION */
+    .class-grid {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .class-card {
+        width: 100%;
+    }
+
+    /* GALLERY */
+    .gallery {
+        padding: 30px 10px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-img img {
+        width: 60px;
+        height: 55px;
+    }
+
+    .img-text h2 {
+        font-size: 16px;
+    }
+
+    /* RECORDS CONTENT */
+    .content {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 10px;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    .right h2 {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 22px;
+    }
+
+    .right p {
+        font-size: 16px;
+        color: #222;
+    }
+
+    /* CONTACT */
+    .contact {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 30px 10px;
+    }
+
+    .c1 {
+        margin-left: 0;
+    }
+}
+
+/* SMALL MOBILES */
+@media(max-width: 480px) {
+
+    .logo h2 {
+        font-size: 12px;
+        padding: 0;
+    }
+
+    .slider {
+        height: 200px;
+    }
+
+    .about h2 {
+        font-size: 20px;
+    }
+
+    .about p {
+        font-size: 14px;
+    }
+
+    .gallery-grid img {
+        height: 200px;
+    }
+
+    .right h2 {
+        font-size: 18px;
+    }
+}
+
+</style>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="Images/image copy 10.png" alt="">
+        <h2>SUMAN MARTIAL ART ACADEMY</h2>
+
+    <!-- Desktop Menu -->
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#videos">Videos</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger Icon -->
+    <!-- <div class="menu-toggle" id="menuToggle">☰</div> -->
+</nav>
+
+<!-- Mobile Dropdown -->
+<!-- <ul class="mobile-menu" id="mobileMenu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#classes">Classes</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul> -->
+
+
+
+<!-- HERO SLIDER -->
+<section class="slider" id="home">
+    <img src="Images/image.png" class="active">
+    <img src="Images/picture1.jpeg" alt="logo" >
+    <img src="https://t4.ftcdn.net/jpg/02/21/31/67/360_F_221316732_T5bVsvYE4cK5Pk9oZdQxXnvf0PkLsmlB.jpg" alt="">
+
+    <!-- <div class="slider-arrows">
+        <span class="arrow left">&#10094;</span>
+        <span class="arrow right">&#10095;</span>
+    </div> -->
+</section>
+   
+ <section class="banner">
+       <div class="banner-img">
+            <img src="https://picsum.photos/id/1058/1200/350" alt="">
+            <h3>M.DURGA RAO</h3>
+            <P>FOUNDER</P>
+       </div>
+       <div class="banner-img">
+        <img src="https://picsum.photos/id/1058/1200/350" alt="">
+           <h3>M.VEERA VASUBABU</h3>
+           <P>PRESIDENT</P>
+       </div>
+       <div class="banner-img">
+        <img src="https://picsum.photos/id/1058/1200/350" alt="">
+           <h3>M.VEERA VASUBABU</h3>
+           <P>PRESIDENT</P>
+       </div>
+       <div class="banner-img">
+        <img src="https://picsum.photos/id/1058/1200/350" alt="">
+           <h3>M.VEERA VASUBABU</h3>
+           <P>PRESIDENT</P>
+           </div>
+           <div class="banner-img">
+           <img src="https://picsum.photos/id/1058/1200/350" alt="">
+           <h3>M.VEERA VASUBABU</h3>
+           <P>PRESIDENT</P>
+       </div>
+    </section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Karate</h2>
+    <p>Karate is a traditional Japanese martial art focused on self-defense using the hands and feet.It trains the 
+        body and mind, building strength, discipline, and confidence.Practice includes basics (kihon), forms (kata), 
+        and sparring (kumite).Karate teaches respect, self-control, and perseverance.Students progress through belt 
+        ranks as their skill and character grow.It's great for fitness, focus, and lifelong personal development.</p>
+        <br>
+         <h1>Strength • Discipline • Respect</h1>
+</section>
+
+<!-- COUNTERS -->
+<!-- <section class="counter-section">
+    <div class="counter-box">
+        <span class="counter" data-stop="500">0</span>
+        <p>Students Trained</p>
+    </div>
+    <div class="counter-box">
+        <span class="counter" data-stop="25">0</span>
+        <p>Years Experience</p>
+    </div>
+    <div class="counter-box">
+        <span class="counter" data-stop="60">0</span>
+        <p>Tournaments Won</p>
+    </div>
+</section> -->
+
+<!-- PARALLAX SECTION -->
+<!-- <section class="parallax">
+    <h2>Strength • Discipline • Respect</h2>
+</section> -->
+<section class="belts">
+     <div class="images">
+        <div class="animation">
+          <img src="Images/image copy 2.png" alt="">
+          <p>The White Belt represents a new beginning and the start of the karate journey.</p>
+          </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 3.png" alt="">
+            <p>It shows growing confidence as the student begins to understand the basics of karate.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 6.png" alt="">
+            <p>It shows progress, stability, and the student’s commitment to rising further in their karate journey.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 4.png" alt="">
+            <p>It reflects improved technique, stronger focus, and steady advancement in karate.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 7.png" alt="">
+            <p>It shows that the student is becoming more skilled, disciplined, and ready for advanced learning.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 5.png" alt="">
+            <p>It reflects deeper understanding, stronger technique, and steady progress toward higher ranks.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 8.png" alt="">
+            <p>This level marks the start of advanced training with stronger techniques.Students focus on improving stability, timing, and confidence.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 8.png" alt="">
+            <p>At this stage,skills become more refined and controlled. Students learn advanced kata and improve power with precision.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy 8.png" alt="">
+            <p>The final stage before Black Belt, showing strong mastery of basics.Training focuses on perfection, discipline, and preparing for Dan (Black Belt) level.</p>
+       </div>
+       </div>
+       <div class="images">
+        <div class="animation">
+            <img src="Images/image copy.png" alt="">
+            <p>It marks not an end, but a new beginning—where learning becomes deeper and lifelong.</p>
+       </div>
+       </div>
+    </div>
+</section>
+<!-- videos -->
+<section class="classes" id="videos">
+    <h2>Karate Training Programs</h2>
+
+    <div class="class-grid">
+
+        <div class="class-card">
+            <iframe width="100%" height="200"
+              src="https://www.youtube.com/embed/yTHhFr6aQII"
+              allowfullscreen></iframe>
+
+            <h3>Beginner Karate</h3>
+            <ul>
+                <li>Front Kick (Mae Geri)</li>
+                <li>Roundhouse Kick (Mawashi Geri)</li>
+                <li>Side Kick (Yoko Geri)</li>
+                <li>Back Kick (Ushiro Geri)</li>
+                <li>Knee Kick (Hiza Geri)</li>
+            </ul>
+        </div>
+
+        <div class="class-card">
+            <iframe width="100%" height="200"
+              src="<iframe width="560" height="315" src="https://www.youtube.com/embed/kePUGSeR4BU?si=fsPZupNPXAlxAJ0W" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"
+              allowfullscreen></iframe>
+
+            <h3>Intermediate Level</h3>
+            <ul>
+                <li>Front Snap Kick</li>
+                <li>Side Snap Kick</li>
+                <li>Blade Kick</li>
+                <li>Back Snap Kick</li>
+                <li>Downward Stomp Kick</li>
+            </ul>
+        </div>
+
+        <div class="class-card">
+            <iframe width="100%" height="200"
+              src="https://www.youtube.com/embed/yTHhFr6aQII"
+              allowfullscreen></iframe>
+
+            <h3>Advanced Fight Training</h3>
+            <ul>
+                <li>Spinning Hook Kick</li>
+                <li>Inside Crescent Kick</li>
+                <li>Jumping Front Kick</li>
+                <li>Jumping Round Kick</li>
+                <li>Jumping Side Kick</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+    <div class="gallery-img">
+    <div class="img-text">
+    <h2 class="text">SUMAN MARTIAL ARTS ACADEMY</h2>
+    <img src="Images/image copy 11.png" alt="">
+    <h2 class="text">EVENTS</h2>
+    </div>
+    </div>
+    <div class="gallery-grid">
+        <img src="https://picsum.photos/id/1061/1200/350">
+        <img src="https://picsum.photos/id/1062/1200/350">
+        <img src="https://picsum.photos/id/1063/1200/350">
+        <img src="https://picsum.photos/id/1064/1200/350">
+        <img src="https://picsum.photos/id/1065/1200/350">
+        <!-- <img src="https://picsum.photos/id/1066/1200/350">
+        <img src="https://picsum.photos/id/1067/1200/350">
+        <img src="https://picsum.photos/id/1068/1200/350">
+        <img src="https://picsum.photos/id/1069/1200/350">
+        <img src="https://picsum.photos/id/1070/1200/350"> -->
+    </div>
+</section>
+
+<section class="content">
+    <h2 class="record">RECORDS</h2>
+    <div class="left">
+           <img src="Images/image copy 12.png" alt="">
+    </div>
+    <div class="right">
+        <h1>TELUGU BOOK OF RECORDS</h1>
+        <p>In the occasion of Children’s Day Celebrations, Mr. M. Durga Rao (Mokhamatla), a Karate Coach by profession and a
+             humanitarian by passion, from Hyderabad, Telangana State, India, has successfully organized an inspirational 
+             event in which 333  orphan and underprivileged students from various Government schools participated and 
+             showcased their multiple talents and activities at a single venue — Sri Tyagaraya Gana Sabha, Chikkadpally, 
+             Hyderabad, on 2nd November 2025. The event was conducted under the observation and supervision of the authorized
+             representatives of the Telugu Book of Records. We extend our heartfelt congratulations and best wishes to Mr.
+             M. Durga Rao for the grand success of this noble and inspiring initiative that highlighted the hidden talents 
+             of underprivileged children.</p>
+    </div>
+</section>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="c1">
+      <!-- <h2>Address</h2> -->
+       <h2>📍 Location</h2>
+      <p>4-134, LBS Nagar, Fathenagar, Balanagar, Hyderabad, Telangana 500018</p>
+    </div>
+    <div class="c2">
+      <h2>Contact Us</h2>
+      <p>📧 Email: karate@gmail.com</p>
+      <p>📞 Phone: 9876543210</p>
+    </div>
+    <div class="c3">
+        <i class="bi bi-facebook"></i>
+    </div>
+</section>
+
+<!-- <script src="assets/js/script.js"></script> -->
+
+<script>
+// Slider
+let images = document.querySelectorAll(".slider img");
+let i = 0;
+
+document.querySelector(".right").onclick = () => next();
+document.querySelector(".left").onclick = () => prev();
+
+function next() {
+    images[i].classList.remove("active");
+    i = (i + 1) % images.length;
+    images[i].classList.add("active");
+}
+
+function prev() {
+    images[i].classList.remove("active");
+    i = (i - 1 + images.length) % images.length;
+    images[i].classList.add("active");
+}
+
+setInterval(next, 2500);
+
+// const menuToggle = document.getElementById("menuToggle");
+// const mobileMenu = document.getElementById("mobileMenu");
+
+// menuToggle.addEventListener("click", () => {
+//     mobileMenu.classList.toggle("show");
+// });
+
+// Counters
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    let stopValue = +counter.getAttribute('data-stop');
+    let current = 0;
+    let speed = stopValue / 100;
+
+    function update() {
+        current += speed;
+        if (current < stopValue) {
+            counter.textContent = Math.floor(current);
+            requestAnimationFrame(update);
+        } else {
+            counter.textContent = stopValue;
+        }
+    }
+    update();
+});
+</script>
+
+</body>
+</html>

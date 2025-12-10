@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Website</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* GLOBAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            background: #111;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        /* Hamburger */
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-btn div {
+            width: 28px;
+            height: 3px;
+            background: #fff;
+        }
+
+        @media(max-width:768px) {
+            nav ul {
+                position: absolute;
+                top: 65px;
+                right: 0;
+                width: 200px;
+                background: #111;
+                flex-direction: column;
+                padding: 20px;
+                display: none;
+            }
+            nav ul.show {
+                display: block;
+            }
+            .menu-btn {
+                display: flex;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            height: 90vh;
+            background: url('https://picsum.photos/1920/1080') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 50px;
+        }
+        .hero p {
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        .hero a {
+            background: #ff4c29;
+            padding: 12px 25px;
+            border-radius: 5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* ABOUT */
+        .about {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .about-box {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .about img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 10px;
+        }
+
+        /* SERVICES */
+        .services {
+            padding: 80px 0;
+            background: #f9f9f9;
+        }
+        .service-box {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        .card {
+            flex: 1;
+            min-width: 250px;
+            padding: 30px;
+            background: #fff;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* PORTFOLIO */
+        .portfolio {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .portfolio-grid img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* TESTIMONIAL */
+        .testimonial {
+            padding: 80px 0;
+            background: #f9f9f9;
+            text-align: center;
+        }
+        .testimonial-box {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 80px 0;
+            background: #fff;
+        }
+        form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        form input, form textarea {
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        form button {
+            padding: 15px;
+            background: #111;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="container">
+        <h2 style="color:#fff; font-size:22px;">My Website</h2>
+
+        <div class="menu-btn" onclick="toggleMenu()">
+            <div></div><div></div><div></div>
+        </div>
+
+        <ul id="menu">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div>
+        <h1>Build Your Dream Website</h1>
+        <p>Fast, responsive and modern website templates.</p>
+        <a href="#services">Explore More</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container about-box">
+        <img src="https://picsum.photos/500/400" alt="About Image">
+        <div>
+            <h2>About Us</h2>
+            <p>We create modern, clean and fully responsive websites for brands around the world.</p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+    <div class="container">
+        <h2>Our Services</h2>
+
+        <div class="service-box">
+            <div class="card">
+                <h3>Web Design</h3>
+                <p>Beautiful UI/UX design for your business.</p>
+            </div>
+
+            <div class="card">
+                <h3>Development</h3>
+                <p>High speed & fully clean coded websites.</p>
+            </div>
+
+            <div class="card">
+                <h3>Branding</h3>
+                <p>We help you build a strong brand identity.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+    <div class="container">
+        <h2>Our Work</h2>
+
+        <div class="portfolio-grid">
+            <img src="https://picsum.photos/400/300?1">
+            <img src="https://picsum.photos/400/300?2">
+            <img src="https://picsum.photos/400/300?3">
+            <img src="https://picsum.photos/400/300?4">
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+    <div class="testimonial-box">
+        <h3>“Amazing service! Beautiful design and fast delivery.”</h3>
+        <p>- Client Review</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+        <h2>Contact Us</h2>
+
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 My Website. All Rights Reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

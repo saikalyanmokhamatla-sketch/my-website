@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1" id="userTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Age</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+var users = [
+  { id: 1, name: "sai", phone: 8309089189, age: 22 },
+  { id: 2, name: "kalyan", phone: 9912578059, age: 23 },
+  { id: 3, name: "asdfg", phone: 9398801519, age: 24 },
+  { id: 4, name: "hjkl", phone: 9032869187, age: 25 }
+];
+
+var tbody = document.querySelector("#userTable tbody");
+
+users.forEach(user => {
+  var row = `
+    <tr>
+      <td>${user.id}</td>
+      <td>${user.name}</td>
+      <td>${user.phone}</td>
+      <td>${user.age}</td>
+    </tr>
+  `;
+  tbody.innerHTML += row;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="" href="">
+</head>
+<body>
+    <style>
+        /* ====== RESET & GLOBALS ====== */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden; /* prevent horizontal scrolling */
+  color: #222;
+  background: #fff;
+}
+
+.navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #4d4545;
+        padding: 15px 20px;
+        color: #fff;
+        position: relative;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+    }
+    .logo:hover {
+        color: blue;
+    }
+
+    /* DESKTOP MENU */
+    .nav-links {
+        display: flex;
+        gap: 24px;
+    }
+
+    .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 18px;
+    }
+    .nav-links a:hover {
+        color: #5cbf5f;
+    }
+
+    /* DESKTOP DROPDOWN */
+     .dropdown {
+        position: relative;
+        cursor: pointer;
+    }
+
+    .submenu {
+        display: none;
+        position: absolute;
+        background: #333;
+        top: 30px;
+        left: 0;
+        min-width: 180px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        z-index: 9999;
+    }
+
+    .submenu a {
+        display: block;
+        padding: 10px;
+        color: white;
+        border-bottom: 1px solid #444;
+    }
+    .submenu.show {
+        display: block;
+    }
+    .relative{
+        margin-top: -5px;
+    }
+        /* RESPONSIVE */
+ @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .icon { display: flex; }
+        .banner-heading {
+        font-size: 24px;
+        top: 15px;
+        overflow:hidden;
+    }
+}
+
+    .container{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px;
+        background-color: white;
+        border-radius: 15px;
+        gap:20px
+    }
+     .left{
+        width: 40%;
+        display:flex;
+        flex-direction: column;
+        gap: 10px;
+        border-radius: 10px;
+     }
+      .left-img{
+        width: 100px;
+        border-radius: 10px;
+      }
+      .img1{
+          transform: scale(1) translatex(125px);
+          border-radius: 10px;
+          height: 150px;
+          width: 300px;
+      }
+       .img2{
+        transform: scale(1) translateX(200px);
+        border-radius: 10px;
+        height: 150px;
+        width: 300px;
+       }
+    .img3{
+        transform: scale(1) translateX(125px);
+        border-radius: 10px;
+        height: 150px;
+        width: 300px;
+    }
+      .right{
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+      }
+       .right h1{
+        font-size: 35px;
+        margin-bottom: 5px;
+        color: #52f10d;
+        margin-left: -30px;
+        /* margin-top: -50px; */
+       }
+       .right p {
+        font-size: 20px;
+        line-height:1.5;
+        width: 500px;
+        color: blue;
+       }
+ @media (max-width: 768px) {
+
+    .container {
+        flex-direction: column; 
+        text-align: center;
+        overflow:hidden
+    }
+
+    .left,
+    .right {
+        width: 100%;
+    }
+
+    .img1,
+    .img2,
+    .img3 {
+        transform: none !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+    .right {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .right h1 {
+        font-size: 24px;
+    }
+
+    .right p {
+        font-size: 16px;
+        text-align: justify;
+        width: auto;
+    }
+}
+
+    /* HAMBURGER */
+    .icon {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .icon span {
+        width: 25px;
+        height: 3px;
+        background: #fff;
+        display: block;
+    }
+
+    .banner-form-left {
+    position: absolute;
+    top: 50%;
+    right: 43px;                
+    transform: translateY(-50%);
+    /* background: rgba(255, 255, 255, 0.95); */
+    padding: 25px;
+    width: 230px;
+    border-radius: 10px;
+    /* box-shadow: 0 2px 10px rgba(0,0,0,0.25); */
+    z-index:4;
+}
+
+.banner-form-left label {
+    font-weight: 700;
+    display: block;
+    margin: 5px 5px;
+    color:#2fb684;
+    margin-bottom: 12px;
+}
+
+.banner-form-left input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    margin-left: -5px;
+    
+}
+
+.banner-form-left button {
+    width: 40%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #2fb684;
+    color: white;
+    font-size: 16px;
+    margin-left: 65px;
+}
+
+.banner-form-left button:hover {
+    background:red;
+}
+     
+    /* MOBILE MENU */
+    #menuToggle {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: none;
+        flex-direction: column;
+        background: #333;
+        width: 100%;
+    }
+
+    #menuToggle:checked ~ .mobile-menu {
+        display: flex;
+    }
+
+    .mobile-menu a {
+        padding: 12px 20px;
+        color: #fff;
+        border-top: 1px solid #444;
+        text-decoration: none;
+    }
+
+    /* MOBILE DROPDOWN */
+    #serviceToggle {
+        display: none;
+    }
+
+    .service-btn {
+        padding: 12px 20px;
+        display: block;
+        cursor: pointer;
+        color:white;
+    }
+
+    #serviceToggle:checked + .submenu-mobile {
+        display: flex;
+    }
+
+    .submenu-mobile {
+        display: none;
+        flex-direction: column;
+        background: #444;
+    }
+
+    .submenu-mobile a {
+        padding: 10px 35px;
+        border-bottom: 1px solid #555;
+    }
+
+    .submenu-mobile a:hover {
+        color: #5cbf5f;
+    }
+    .text{
+        position: absolute;
+        top: 3px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #d4e2dc;
+        font-size: 32px;
+        font-weight: bold;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+        z-index: 2;
+    }
+
+/* SLIDER MAIN WRAPPER */
+.slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider img {
+    width: 100%;
+    height: auto;
+    display: none;
+    object-fit: cover;
+}
+
+.slider img.active {
+    display: block;
+}
+
+/* TEXT ON IMAGE */
+.slider-title {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 35px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* ARROWS INSIDE IMAGE */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 24px;
+    z-index: 20;
+    user-select: none;
+}
+
+#leftArrow {
+    left: 15px;
+}
+
+#rightArrow {
+    right: 15px;
+}
+
+.arrow:hover {
+    background: rgba(0,0,0,0.7);
+}
+
+/* NUMBERS INSIDE IMAGE (BOTTOM CENTER) */
+.numbers {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+}
+
+.numbers button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.numbers button.active {
+    background: #000;
+    color: #fff;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    .slider-title {
+        font-size: 26px;
+        top: 30%;
+    }
+
+    .arrow {
+        padding: 7px 10px;
+        font-size: 20px;
+    }
+
+    .numbers button {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+    }
+}
+
+
+/* ====== container2 - Why Choose section ====== */
+.container2 {
+  width: 100%;
+  margin: 18px 0;
+  border-radius: 8px;
+  background-image: linear-gradient(to top, #dbe395 0%, #a6c1ee 100%);
+  padding: 28px 18px;
+}
+.container2 .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+
+/* left column inside container2 */
+.container2 .left { width: 100%; max-width: 720px; padding: 0 6px; }
+.title { font-size: 36px; font-weight: 700; margin-bottom: 18px; margin-left: 6px; }
+
+/* item */
+.item { display:flex; gap: 14px; align-items:flex-start; margin-bottom: 18px; margin-left: 6px; }
+.item .content { flex: 1; }
+.item h3 { font-size: 20px; margin: 0 0 6px; }
+.item p { margin: 0; color: #333; line-height: 1.6; }
+
+/* icon box used earlier; reset margin-left so it doesn't push layout */
+.icon-box {
+  width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg,#e508ed 0%, #0adf38 100%);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform .25s ease;
+  margin: 0; /* removed huge left margin */
+}
+.icon-box:hover { transform: translateY(-6px); }
+
+/* right image inside container2 */
+.container2 .right { width: 100%; max-width: 440px; display:flex; justify-content:center; padding: 6px; margin-left: 10px; margin-top:50px;}
+.img-wrapper img { width: 300px; height: 350px; object-fit: cover; border-radius: 8px; }
+
+/* ====== CONTAINER3 - Services Grid ====== */
+.container3 {
+  width: 100%;
+  background: #aacedb;
+  padding: 30px 16px;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+.container3 h1 { text-align:center; margin-bottom: 20px; font-size: 26px; }
+
+.container3 .row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* service box */
+.d1 {
+  background: #dbdce2;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  transition: transform .25s ease, box-shadow .25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.d1:hover { transform: translateY(-6px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); color: inherit; }
+
+.d1 h2 { margin: 6px 0 4px; font-size: 18px; }
+.d1 p { margin: 0; font-size: 14px; color: #333; line-height: 1.5; }
+
+/* ====== CONTAINER4 (image + text block) ====== */
+.container4 {
+  width: 100%;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: 8px;
+  margin: 18px 0;
+  background: transparent;
+  flex-wrap: wrap;
+}
+.container-matter { flex: 1 1 480px; min-width: 260px; padding: 6px; }
+.container-header { width: 100%; text-align: center; margin: 6px 0 12px; }
+.s1 h2 {
+  background-color: #a98080;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 18px;
+  margin: 6px auto;
+}
+.s1 p { width: 100%; margin: 10px 0; font-size: 15px; text-align: center; }
+
+/* image section */
+.image-section { flex: 1 1 300px; min-width: 220px; padding: 6px; display:flex; justify-content:center; align-items:center; }
+.image-block { width: 100%; max-width: 700px; position: relative; padding: 6px; }
+.image img { width: 100%; height: auto; display:block; border-radius: 8px; }
+
+/* Two image layout stacked nicely */
+.image-1, .image-2 { display:block; width: 100%; height: auto; margin-bottom: 8px; }
+
+/* ====== PROCESS SECTION & CARDS ====== */
+.process-section { padding: 60px 16px; background-image: linear-gradient(90deg,#656164 0%, #d7dbe3 100%); }
+.auto-container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 12px; }
+.sec-title h2 { font-size: 32px; margin-bottom: 24px; color: #fff; }
+
+.row { display: flex; gap: 20px; flex-wrap: wrap; }
+.processing-block { flex: 1 1 260px; min-width: 240px; }
+.inner-box { padding: 24px; border-radius: 14px; background: rgba(255,255,255,0.85); position: relative; }
+.icon-box { width: 95px; height: 95px; border-radius: 50%; margin: 0 auto 12px; }
+
+/* ====== PROJECT SECTION ====== */
+.project-section { padding: 20px 12px; height: auto;}
+.title-box h2 { font-size: 28px; margin: 8px 0; }
+.title-box .tag { background:#2404f1; color: #fff; padding: 6px 14px; border-radius: 12px; display:inline-block; }
+
+/* text-box */
+.text-box p { font-size: 16px; margin: 8px 0; color: #333; }
+
+/* ====== RESPONSIVE: TABLET / PHONE ====== */
+@media (max-width: 991px) {
+  .nav-links { display: none; }
+  .icon { display: flex; }
+  .right { width: 100%; }
+  .container { flex-direction: column; padding: 14px; margin: 12px; gap: 12px; }
+  .banner-form-left { position: fixed; right: 12px; top: 16px; transform: none; width: 200px; }
+  .slider img { height: auto; }
+  .title { font-size: 30px; }
+  .img-wrapper img { height: 220px; }
+  .container3 .row { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .logo { font-size: 20px; }
+  .banner-form-left { display: none; } /* hide form on very small screens to reduce clutter */
+  .right h1 { font-size: 20px; }
+  .right p { font-size: 14px; }
+  .container { margin: 10px; padding: 10px; border-radius: 8px; }
+  .container2 { padding: 18px 12px; }
+  .container4 { flex-direction: column; padding: 12px; }
+  .image-section, .container-matter { width: 100%; }
+  .s1 h2 { font-size: 16px; padding: 8px 12px; }
+  .image-1, .image-2 { width: 100%; margin: 0; }
+  .process-section { padding: 28px 12px; }
+  .sec-title h2 { font-size: 22px; }
+  .numbers button { width: 28px; height: 28px; margin: 0 4px; }
+  .d1 { padding: 14px; }
+}
+
+.testimonial-section {
+    padding: 30px 0;
+    position: relative;
+    background: #f8f9ff;
+    font-family: 'Oxygen', sans-serif;
+}
+
+/* Container */
+.auto-container {
+    width: 90%;
+    margin: auto;
+}
+
+/* Row */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Left Column */
+.left {
+    flex: 1;
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 20px;
+    background: #2404f1;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.title {
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-top: 10px;
+}
+
+/* Right Column */
+.right {
+    flex: 1;
+}
+
+.testimonial-slider {
+    position: relative;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.text-box p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-top: 10px;
+    text-align: justify;
+}
+
+/* ------------------------------------------------ */
+/*          MOBILE RESPONSIVE DESIGN                */
+/* ------------------------------------------------ */
+@media (max-width: 991px) {
+    .row {
+        flex-direction: column;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .text-box p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .testimonial-slider {
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+}
+
+ /* SECTION STYLE */
+.funfact-section {
+    position: relative;
+    padding: 80px 0;
+    text-align: center;
+    background: #0b0d17; 
+    color: #fff;
+    overflow: hidden;
+}
+
+/* SHAPES */
+.shapes .shape {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.shape-1 {
+    width: 180px;
+    height: 180px;
+    top: 10px;
+    left: 0;
+    background-image: url('assets/images/shape/shape-21.png');
+}
+
+.shape-2 {
+    width: 150px;
+    height: 150px;
+    bottom: 20px;
+    right: 0;
+    background-image: url('assets/images/shape/shape-22.png');
+}
+
+/* MAIN CONTAINER */
+.color {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    background-color: #222;
+    border-radius: 10px;
+}
+
+/* FUNFACT GRID */
+.funfact-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* BOX STYLE */
+.funfact-box {
+    flex: 1 1 calc(25% - 30px);
+    min-width: 250px;
+}
+
+.funfact-box h2 {
+    font-size: 60px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #00eaff;
+}
+
+.funfact-box p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .funfact-box h2 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 768px) {
+    .funfact-row {
+        justify-content: center;
+    }
+    .funfact-box {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .funfact-box {
+        flex: 1 1 100%;
+    }
+    .funfact-box h2 {
+        font-size: 40px;
+    }
+}
+
+::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* Footer container */
+.footer-container {
+    /* width: 100%; */
+    max-width: 1522px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background: #272727;
+}
+
+/* Columns row */
+.footer-row {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    color: orange;
+}
+
+/* Each column */
+.footer-col {
+    flex: 1 1 calc(25% - 30px);
+    min-width: 0; /* IMPORTANT: prevents overflow */
+}
+
+/* Title */
+.footer-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Paragraph */
+.footer-col p {
+    font-size: 14px;
+    color: white;
+    text-align: justify;
+    line-height: 22px;
+}
+
+/* List */
+.footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: white;
+    word-wrap: break-word;       /* FIX long text overflow */
+    overflow-wrap: break-word;   /* FIX long text overflow */
+}
+
+.footer-list a {
+    text-decoration: none;
+    color: #ebe4e4;
+}
+
+/* Bottom */
+.footer-bottom {
+    text-align: center;
+    padding: 15px 0;
+    background: #f2f4ff;
+    font-size: 14px;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+    .footer-col {
+        flex: 1 1 100%;  /* Full width columns */
+    }
+
+    .footer-row {
+        flex-direction: column;
+        gap: 25px;
+    }
+}
+
+
+    </style>
+</body>
+<nav class="navbar">
+    <div class="logo">LOGO</div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+
+        <div class="dropdown">
+            <a href="#">Service ▾</a>
+
+            <div class="submenu">
+                <a href="#">Digital Marketing</a>
+                <a href="#">Social Media Marketing</a>
+                <a href="#">Content Marketing</a>
+                <a href="#">Email Marketing</a>
+                <a href="#">PPC Management</a>
+                <a href="#">SEO Services</a>
+            </div>
+        </div>
+        
+        <a href="#">Contact</a>
+    </div>
+
+    <!-- HAMBURGER -->
+    <label for="menuToggle" class="icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+</nav>
+
+<!-- MOBILE MENU TOGGLE -->
+<input type="checkbox" id="menuToggle">
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+
+    <label for="serviceToggle" class="service-btn">SERVICE ▾</label>
+    <input type="checkbox" id="serviceToggle">
+
+    <div class="submenu-mobile">
+        <a href="#">Digital Marketing</a>
+        <a href="#">Social Media Marketing</a>
+        <a href="#">Content Marketing</a>
+        <a href="#">Email Marketing</a>
+        <a href="#">PPC Management</a>
+        <a href="#">SEO Services</a>
+    </div>
+
+    <a href="#">Contact</a>
+</div>
+
+
+<!-- SLIDER -->
+   
+<div class="slider">
+     
+    <h1 class="text">Hello</h1>
+    <img src="https://picsum.photos/id/1016/1200/350" class="active" id="slide1">
+    <img src="https://picsum.photos/id/1018/1200/350" id="slide2">
+    <img src="https://picsum.photos/id/1019/1200/350" id="slide3">
+    <img src="https://picsum.photos/id/1028/1200/350" id="slide4">
+
+    <div id="leftArrow" class="arrow">&#10094;</div>
+    <div id="rightArrow" class="arrow">&#10095;</div>
+
+    <div class="numbers">
+        <button id="btn1" class="active">1</button>
+        <button id="btn2">2</button>
+        <button id="btn3">3</button>
+        <button id="btn4">4</button>
+    </div>
+    <div>
+    <!-- <form action=""></form> -->
+
+    <!-- <div class="banner-form-left">
+        <label>Name</label>
+        <input type="text">
+
+        <label>Password</label>
+        <input type="text">
+
+        <button>Submit</button>
+    </div> -->
+   </div>
+   </div>
+   <!-- <section class="relative"> -->
+    <div class="container">
+      <div class="left">
+        <img src="https://picsum.photos/id/1045/1200/350"class="img1">
+        <img src="https://picsum.photos/id/1065/1200/350"class="img2">
+        <img src="https://picsum.photos/id/1050/1200/350"class="img3">
+      </div>
+
+       <div class="right">
+        <h1>Nature Resource</h1>
+        <p>Nature is all around us—trees, water, air, and land. It gives us food, shelter, and fresh air to breathe. Flowers, birds, and animals make nature beautiful. We must keep nature clean and safe. Throw waste in dustbins, not on the road.Nature is everything around us that makes life possible and beautiful. It includes the air we breathe, the weather we feel, the plants, animals, and everything we see outside.</p>
+       </div>
+    </div>
+    <!-- </section> -->
+    <!-- <section class="choose-section"> -->
+    <div class="container2">
+        <div class="row">
+
+            <!-- LEFT CONTENT -->
+            <div class="left">
+                <h2 class="title">Why Choose AkhilagnaIT</h2>
+
+                <div class="item">
+               <!-- <div class="icon-box">
+                        <i class="icon-109"></i>
+                    </div> -->
+                    <div class="content">
+                        <h3>Personalized Strategy</h3>
+                        <p>
+                            We take time to understand your goals, audience, and business model, crafting strategies 
+                            that align perfectly with your brand vision. Every project is uniquely built to deliver 
+                            measurable growth and ROI.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <!-- <div class="icon-box">
+                        <i class="icon-110"></i>
+                    </div> -->
+                    <div class="content">
+                        <h3>Creative & Technical Expertise</h3>
+                        <p>
+                            Our team combines modern design, web development, and SEO expertise to build responsive 
+                            and high-performing digital assets that attract visitors and convert them into loyal 
+                            customers.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="item">
+                    <!-- <div class="icon-box">
+                        <i class="icon-111"></i>
+                    </div> -->
+                    <div class="content">
+                        <h3>Affordable Quality</h3>
+                        <p>
+                            We deliver high-quality digital marketing services in Ameerpet, Hyderabad at competitive 
+                            rates. Our streamlined process ensures you receive creative, data-driven results without 
+                            exceeding your budget.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT IMAGE -->
+            <div class="right">
+                <div class="img-wrapper">
+                    <img src="https://picsum.photos/id/1068/1200/350">
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- </section> -->
+
+<div class="container3">
+     <div>
+        <h1>Our Core Digital Services</h1>
+    </div>
+    <div class="row">
+    <div class="d1">
+        <div class="icon-box">
+             <i class="icon-111"></i>
+        </div>
+          <h2>Digital Marketing & Strategy</h2>
+          <p>We create data-driven digital strategies that enhance visibility, improve conversions, and accelerate your business growth. </p>
+    </div>
+    <div class="d1">
+        <div class="icon-box">
+             <i class="icon-111"></i>
+        </div>
+          <h2>SEO</h2>
+          <p>Our SEO experts in Hyderabad improve search rankings through keyword optimization, on-page SEO, and technical enhancements.</p>
+    </div>
+    <div class="d1">
+        <div class="icon-box">
+             <i class="icon-111"></i>
+        </div>
+          <h2>Local SEO</h2>
+          <p>We optimize your Google Business Profile and local listings to boost visibility in nearby searches.</p>
+    </div>
+    <div class="d1">
+        <div class="icon-box">
+             <i class="icon-111"></i>
+        </div>
+          <h2>Social Media Marketing</h2>
+          <p>We craft engaging social media campaigns that build awareness and encourage interaction. As a growing top digital marketing agency near Ameerpet</p>
+    </div>
+    <div class="d1">
+        <div class="icon-box">
+             <i class="icon-111"></i>
+        </div>
+          <h2>PPC</h2>
+          <p>Our PPC experts design and manage ad campaigns that generate high-quality leads and measurable ROI. As a performance-focused digital marketing company</p>
+    </div>
+    <div class="d1">
+        <div class="icon-box">
+             <i class="icon-111"></i>
+        </div>
+          <h2>Website Design & Development</h2>
+          <p>We design modern, responsive websites optimized for SEO and user experience. As a creative digital marketing agency in Ameerpet.</p>
+    </div>
+    </div>
+</div>
+
+<section class="container4">
+    <div class="container-matter">
+       <div class="container-header"><h1>Why We Stand Out Among Hyderabad Digital Agenices</h1></div>
+       <div class="s1">
+          <h2>Unmatched Quality</h2>
+          <p>Akhilagna IT delivers exceptional quality across each project. From digital strategy to full execution, our emphasis on precision and performance ensure results that showcase professionalism and reliability.</p>
+       </div>
+       <div class="s1">
+          <h2>Creative Innovation</h2>
+          <p>We combine inventive thinking with technology to build digital solutions that truly engage. Our team brings creative ideas to life through impactful campaigns and designs that strengthen audience connections.</p>
+       </div>
+       <div class="s1">
+          <h2>Commitment to your Success</h2>
+          <p>We work with a clear focus on your long-term success. Every initiative is built to deliver measurable growth while staying true to your goals — a standard that defines us as a trusted digital marketing agency serving the Ameerpet area and surroundings in Hyderabad.</p>
+       </div>
+    </div>
+
+    <div class="image-section">
+    <div class="image-column">
+        <div class="image-block">
+            <div class="image-box">
+
+                <!-- MAIN IMAGE -->
+                <figure class="image image-1">
+                    <img src="https://picsum.photos/id/1029/1200/350" alt="">
+                </figure>
+
+                <!-- SECOND IMAGE -->
+                <figure class="image image-2">
+                    <img src="https://picsum.photos/id/1031/1200/350" alt="">
+                </figure>
+
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+ 
+<section class="process-section">
+    <!-- <div class="pattern-layer">
+        <div class="pattern pattern-1"></div>
+        <div class="pattern pattern-2"></div>
+        <div class="pattern pattern-3"></div>
+        <div class="pattern pattern-4"></div>
+    </div> -->
+
+    <div class="auto-container">
+        <div class="sec-title">
+            <h2>Our Proven Workflow</h2>
+        </div>
+
+        <div class="row">
+
+            <!-- BLOCK 1 -->
+            <div class="processing-block">
+                <div class="inner-box">
+                    <div class="shape"></div>
+
+                    <div class="icon-box">
+                        <div class="icon"><i class="icon-18"></i></div>
+                        <span class="count-box">1</span>
+                    </div>
+
+                    <h4>Strategic Planning</h4>
+                    <p>We define clear goals, analyze competition, and craft a detailed roadmap.</p>
+                </div>
+            </div>
+
+            <!-- BLOCK 2 -->
+            <div class="processing-block">
+                <div class="inner-box">
+                    <div class="shape"></div>
+
+                    <div class="icon-box">
+                        <div class="icon"><i class="icon-18"></i></div>
+                        <span class="count-box">2</span>
+                    </div>
+
+                    <h4>Design & Development</h4>
+                    <p>We create optimized websites and campaigns aligned with your business goals.</p>
+                </div>
+            </div>
+
+            <!-- BLOCK 3 -->
+            <div class="processing-block">
+                <div class="inner-box">
+                    <div class="icon-box">
+                        <div class="icon"><i class="icon-19"></i></div>
+                        <span class="count-box">3</span>
+                    </div>
+
+                    <h4>Execute & Optimize</h4>
+                    <p>We launch, track, and refine every strategy for consistent growth and ROI.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="project-section">
+    <div class="auto-container">
+        <div class="upper-box">
+            <div class="row">
+                
+                <!-- Left Title Column -->
+                <div class="col left">
+                    <div class="title-box">
+                        <span class="tag">Projects</span>
+                        <h2>Leading Digital Marketing Solutions in Hyderabad</h2>
+                    </div>
+                </div>
+
+                <!-- Right Text Column -->
+                <div class="col right">
+                    <div class="text-box">
+                        <p>
+                            As a trusted digital marketing company in Ameerpet, Hyderabad, we empower brands to grow online. 
+                            Our expert team blends innovation, strategy, and technology to boost visibility, enhance engagement, 
+                            and deliver measurable business success across local and global markets.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonial-section">
+    <div class="auto-container">
+
+        <div class="row">
+            
+            <!-- Left Title Column -->
+            <div class="col left">
+                <h6 class="tag">Testimonials</h6>
+                <h2 class="title">What Our Clients Say</h2>
+            </div>
+
+            <!-- Right Testimonial Column -->
+            <div class="col right">
+                <div class="testimonial-slider">
+
+                    <!-- Testimonial Text -->
+                    <div id="testimonial-text" class="text-box">
+                        ⭐⭐⭐⭐⭐  
+                        <p>AkhilagnaIT exceeded all my expectations with their exceptional digital marketing services. Their expertise in SEO and web development helped elevate my business online, and their customer support was outstanding.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+ <section class="funfact-section">
+    <div class="shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="color">
+        <div class="funfact-row">
+
+            <div class="funfact-box">
+                <h2 class="counter" data-stop="45">0</h2>
+                <p>Successful Projects Delivered</p>
+            </div>
+
+            <div class="funfact-box">
+                <h2 class="counter" data-stop="150"+1 >0</h2>
+                <p>Satisfied Local Clients</p>
+            </div>
+
+            <div class="funfact-box">
+                <h2 class="counter" data-stop="20">0</h2>
+                <p>Experienced Team Members</p>
+            </div>
+
+            <div class="funfact-box">
+                <h2 class="counter" data-stop="12">0</h2>
+                <p>Ongoing Projects Across Hyderabad</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+ <footer class="footer-main">
+    <div class="footer-container">
+
+        <div class="footer-row">
+
+            <!-- Column 1 -->
+            <div class="footer-col">
+                <h3 class="footer-title">About</h3>
+                <p>
+                    Akhilagna IT Services Pvt Ltd is a results-driven digital marketing company in Hyderabad,
+                    helping businesses grow through SEO, PPC, social media, and web development.
+                </p>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Links</h3>
+                <ul class="footer-list">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="#">Jobs</a></li>
+                    <li><a href="#">Opportunities</a></li>
+                    <li><a href="blog/index.html">Blog</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Services</h3>
+                <ul class="footer-list">
+                    <li><a href="web-design-company.html">Web Design</a></li>
+                    <li><a href="web-development-company.html">Web Development</a></li>
+                    <li><a href="digital-marketing-agency.html">Digital Marketing</a></li>
+                    <li><a href="brand-identity.html">Branding</a></li>
+                    <li><a href="#">App Development</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-col">
+                <h3 class="footer-title">Contact</h3>
+                <ul class="footer-list">
+                    <li>#Plot No: B-1, Padma Manohar Arcade, Madhuranagar, Hyderabad, TS - 500038</li>
+                    <li><a href="tel:+917396644914">+91 73966 44914</a></li>
+                    <li><a href="mailto:info@akhilagnait.com">info@akhilagnait.com</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 Akhilagna IT — All Rights Reserved
+    </div>
+</footer>
+
+<script>
+
+let current = 1;
+const total = 4;
+
+function showSlide(num) {
+    for (let i = 1; i <= total; i++) {
+        document.getElementById("slide" + i).classList.remove("active");
+        document.getElementById("btn" + i).classList.remove("active");
+    }
+
+    document.getElementById("slide" + num).classList.add("active");
+    document.getElementById("btn" + num).classList.add("active");
+}
+
+document.getElementById("rightArrow").onclick = () => {
+    current++;
+    if (current > total) current = 1;
+    showSlide(current);
+};
+
+document.getElementById("leftArrow").onclick = () => {
+    current--;
+    if (current < 1) current = total;
+    showSlide(current);
+};
+
+for (let i = 1; i <= total; i++) {
+    document.getElementById("btn" + i).onclick = () => {
+        current = i;
+        showSlide(current);
+    };
+}
+
+const serviceDropdown = document.querySelector(".dropdown > a");
+const submenu = document.querySelector(".submenu");
+
+serviceDropdown.addEventListener("click", (e) => {
+    e.preventDefault();
+    submenu.classList.toggle("show");
+});
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dropdown")) {
+        submenu.classList.remove("show");
+    }
+});
+
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    let stopValue = +counter.getAttribute('data-stop');
+    let current = 0;
+    let speed = stopValue / 50;
+
+    function update() {
+        current += speed;
+        if (current < stopValue) {
+            counter.textContent = Math.floor(current);
+            requestAnimationFrame(update);
+        } else {
+            counter.textContent = stopValue;
+        }
+    }
+
+    update();
+});
+
+
+
+</script>
+</html>
